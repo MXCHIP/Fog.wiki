@@ -1,4 +1,4 @@
-##fog2模块使用说明 
+##可以直接参考APICloud模块手册[Fog2](http://docs.apicloud.com/Client-API/Open-SDK/fog2)
 
 ##**概述**
 
