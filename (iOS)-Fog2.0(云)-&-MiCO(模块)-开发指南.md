@@ -1,21 +1,23 @@
 # FogCloud For iOS Native 使用指南
 
-###1. 解压 `FogCloud.zip` 引入解压后的 `FogCloud.framework`, `Others.Bundle`, `EasyLink.a`文件
-###2. Pod 安装 `AFNetworking`
-###3. 点击项目文件，添加 `CoreData` 库
-###4. 引入头文件，如`#import <FogCloud/MicoUserManager.h>`
+1. 解压 `FogCloud.zip` 引入解压后的 `FogCloud.framework`, `Others.Bundle`, `EasyLink.a`文件
+2. Pod 安装 `AFNetworking`
+3. 点击项目文件，添加 `CoreData` 库
+4. 引入头文件，如`#import <FogCloud/MicoUserManager.h>`
 
 </br>
 ##概述
 ####想通过APP远程控制一个智能设备，您需要FAE的支持，如果WIFI模块（硬件）已经准备就绪，那么您只需要完成以下几步
 
-#####1、通过Fogcloud平台注册一个APP，得到appid，因为下面需要用到
-#####2、对于一个新用户而言，首先需要注册用户，获取验证码、验证验证码、注册登录等，这些都在MiCOUser部分
-#####3、注册完成后，我还没有一个可以控制的设备，我需要绑定一个设备，绑定之前需要先让设备连上WIFI路由器，
+1. 通过Fogcloud平台注册一个APP，得到appid，因为下面需要用到
+2. 对于一个新用户而言，首先需要注册用户，获取验证码、验证验证码、注册登录等，这些都在MiCOUser部分
+3. 注册完成后，我还没有一个可以控制的设备，我需要绑定一个设备，绑定之前需要先让设备连上WIFI路由器，
 
-	1)让设备连上路由器(EasyLink)，
-	2)连上以后找到这个设备的IP(SearchDevice)，
-	3)绑定它(bindDevice)
+>1)让设备连上路由器(EasyLink)
+
+>2)连上以后找到这个设备的IP(SearchDevice)
+
+>3)绑定它(bindDevice)
 
 ###MiCOUser 用户管理
 #####基础功能
