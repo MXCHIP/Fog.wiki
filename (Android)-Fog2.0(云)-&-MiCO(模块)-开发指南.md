@@ -98,8 +98,8 @@ __任务管理__
 
 --------------------------------------
 
-<div id="init"></div>
-#**init**
+<div id="init">初始化</div>
+#获取验证码**init**
     初始化host，因为连接的服务器分为测试环境和生产环境
 
     init(String host)
@@ -114,7 +114,7 @@ host     | String       | 服务器的域名(默认为https://v2.fogcloud.io)
 MiCO.init("https://v2.fogcloud.io");
 ```
 
-<div id="getVerifyCode"></div>
+<div id="getVerifyCode">获取验证码</div>
 #**getVerifyCode**
     获取验证码，目前仅支持大陆手机号，海外用户请使用邮箱注册
 
@@ -158,7 +158,7 @@ micoUser.getVerifyCode(loginname, appid, new MiCOCallBack() {
 });
 ```
 
-<div id="checkVerifyCode"></div>
+<div id="checkVerifyCode">验证验证码</div>
 #**checkVerifyCode**
     验证获取到的手机验证码
 
@@ -200,7 +200,7 @@ micoUser.checkVerifyCode(loginname, vercode, appid, new MiCOCallBack() {
 });
 ```
 
-<div id="setPassword"></div>
+<div id="setPassword">设置初始密码</div>
 #**setPassword**
     验证码验证成功后，输入密码注册新用户
 
@@ -249,7 +249,7 @@ micoUser.register(password, appid, new MiCOCallBack() {
 }, token);
 ```
 
-<div id="login"></div>
+<div id="login">登录</div>
 #**login**
     用户登录
 
@@ -291,7 +291,7 @@ micoUser.login(userName, password, appid, new MiCOCallBack() {
 });
 ```
 
-<div id="refreshToken"></div>
+<div id="refreshToken">刷新Token</div>
 #**refreshToken**
     刷新用户的token，服务器端默认7天内生效，刷新后可以后延7天，失效了就需要重新登录
 
@@ -332,7 +332,7 @@ micoUser.refreshToken(userToken, new MiCOCallBack() {
 ------------------------------
 ##**以下是设备管理部分** 
 
-<div id="getSSID"></div>
+<div id="getSSID">获取SSID</div>
 #**getSSID**
     获取当前手机连接的WIFI的名称，即ssid
 
@@ -349,7 +349,7 @@ MiCODevice micodev = new MiCODevice(MainActivity.this);
 Log.d(TAG, micodev.getSSID());
 ```
 
-<div id="startEasyLink"></div>
+<div id="startEasyLink">开始配网</div>
 #**startEasyLink**
     发送数据包(包含ssid和password)给设备，每10ms发一次，连续发10s，再停止10s，继续发，如此反复
 
@@ -388,7 +388,7 @@ micodev.startEasyLink(ssidStr, passwordStr, runs, new EasyLinkCallBack() {
 });
 ```
 
-<div id="stopEasyLink"></div>
+<div id="stopEasyLink">停止配网</div>
 #**stopEasyLink**
     停止发送数据包
 
@@ -414,7 +414,7 @@ micodev.stopEasyLink(new EasyLinkCallBack() {
 });
 ```
 
-<div id="startSearchDevices"></div>
+<div id="startSearchDevices">开始搜索设备</div>
 #**startSearchDevices**
     设备连上WIFI路由器后，我就可以通过这个接口来发现他，
 
@@ -475,7 +475,7 @@ micodev.startSearchDevices(serviceName, new SearchDeviceCallBack() {
 });
 ```
 
-<div id="stopSearchDevices"></div>
+<div id="stopSearchDevices">停止搜索设备</div>
 #**stopSearchDevices**
     停止发现设备，发现了需要激活的设备，主动调用此接口
 
@@ -501,7 +501,7 @@ micodev.stopSearchDevices(new SearchDeviceCallBack() {
 });
 ```
 
-<div id="bindDevice"></div>
+<div id="bindDevice">绑定设备</div>
 #**bindDevice**
     通过startSearchDevices获取准备绑定设备的信息，从中提取出IP地址，和deviceid，再通过此接口绑定设备
 
@@ -553,7 +553,7 @@ micodev.bindDevice(ip, port, new ManageDeviceCallBack() {
 }, token);
 ```
 
-<div id="unBindDevice"></div>
+<div id="unBindDevice">解绑设备</div>
 #**unBindDevice**
     用户不准备使用此设备时候，调用此接口解绑设备，
 
@@ -604,7 +604,7 @@ micodev.unBindDevice(deviceid, new ManageDeviceCallBack() {
 }, token);
 ```
 
-<div id="getDeviceList"></div>
+<div id="getDeviceList">获取设备列表</div>
 #**getDeviceList**
     获取本账号名下的所有相关设备
 
@@ -635,7 +635,7 @@ micoUser.getDeviceList(new MiCOCallBack() {
 }, token);
 ```
 
-<div id="getDeviceInfo"></div>
+<div id="getDeviceInfo">获取设备详情</div>
 #**getDeviceInfo**
     获取设备信息
 
@@ -686,7 +686,7 @@ micodev.getDeviceInfo(deviceid, new MiCOCallBack() {
 }, token);
 ```
 
-<div id="updateDeviceAlias"></div>
+<div id="updateDeviceAlias">修改设备名称</div>
 #**updateDeviceAlias**
     获取设备信息
 
@@ -725,7 +725,7 @@ micodev.updateDeviceAlias(deviceid, alias, new ManageDeviceCallBack() {
 }, token);
 ```
 
-<div id="getShareVerCode"></div>
+<div id="getShareVerCode">获取设备分享码</div>
 #**getShareVerCode**
     我是超级管理员或者普通管理员，那么我就能把我名下的设备分享给别人，首先需要获取分享码
 
@@ -759,7 +759,7 @@ getShareVerCode(deviceid, new ManageDeviceCallBack() {
 }, token);
 ```
 
-<div id="addDeviceByVerCode"></div>
+<div id="addDeviceByVerCode">通过分享码绑定设备</div>
 #**addDeviceByVerCode**
     解析出二维码里的内容，并通过此接口绑定被授权的设备
 
@@ -819,7 +819,7 @@ micodev.addDeviceByVerCode(sdevp, new ManageDeviceCallBack() {
 }, token);
 ```
 
-<div id="addSubDevice"></div>
+<div id="addSubDevice">添加子设备</div>
 #**addSubDevice**
     添加子设备
 
@@ -866,7 +866,7 @@ micodev.addSubDevice(deviceid, "", 10, "", new MiCOCallBack() {
 }, token);
 ```
 
-<div id="sendCommandSub"></div>
+<div id="sendCommandSub">发送命令至子设备</div>
 #**sendCommandSub**
     应用端发送命令至子设备；子设备的Mqtt消息由父设备接收。
 
@@ -919,7 +919,7 @@ micodev.sendCommandSub(cmdPara, new ControlDeviceCallBack() {
 }, token);
 ```
 
-<div id="getMemberList"></div>
+<div id="getMemberList">获取用户列表</div>
 #**getMemberList**
     获取此设备名下的用户，只能看到自己以外的用户
 
@@ -977,7 +977,7 @@ micodevice.getMemberList(deviceid, new MiCOCallBack() {
 }, token);
 ```
 
-<div id="removeBindRole"></div>
+<div id="removeBindRole">移除用户权限</div>
 #**removeBindRole**
     删除某人的设备管理权限
 
@@ -1027,7 +1027,7 @@ micodevice.removeBindRole(mdeviceid, menduserid, new MiCOCallBack() {
 },token);
 ```
 
-<div id="startListenDevice"></div>
+<div id="startListenDevice">监听远程设备</div>
 #**startListenDevice**
     远程监听设备，获取设备上报的数据
 
@@ -1082,7 +1082,7 @@ micodev.startListenDevice(listendevparams, new ControlDeviceCallBack() {
 });
 ```
 
-<div id="sendCommand"></div>
+<div id="sendCommand">发送指令</div>
 #**sendCommand**
 	发送指令给设备端
     sendCommand(String deviceid, String devicepw, String command, String commandType,  ControlDeviceCallBack ctrldevcb, String token)
@@ -1123,7 +1123,7 @@ micodev.sendCommandSub(cmdPara, new ControlDeviceCallBack() {
 }, token);
 ```
 
-<div id="addDeviceListener"></div>
+<div id="addDeviceListener">增加订阅通道</div>
 #**addDeviceListener**
 	增加订阅的频道
 
@@ -1156,7 +1156,7 @@ micodev.addDeviceListener(topic, qos, new ControlDeviceCallBack() {
 });
 ```
 
-<div id="removeDeviceListener"></div>
+<div id="removeDeviceListener">移除订阅通道</div>
 #**removeDeviceListener**
     移除某个监听的topic
 
@@ -1187,7 +1187,7 @@ micodev.removeDeviceListener(topic, qos, new ControlDeviceCallBack() {
 });
 ```
 
-<div id="stopListenDevice"></div>
+<div id="stopListenDevice">停止监听设备</div>
 #**stopListenDevice**
 	停止监听设备
 
@@ -1213,7 +1213,7 @@ micodev.stopListenDevice(new ControlDeviceCallBack() {
 });
 ```
 
-<div id="createScheduleTask"></div>
+<div id="createScheduleTask">创建定时任务</div>
 #**createScheduleTask**
     创建定时任务
 
@@ -1293,7 +1293,7 @@ micodev.createScheduleTask(stp, new ControlDeviceCallBack() {
 }, token);
 ```
 
-<div id="creatDelayTask"></div>
+<div id="creatDelayTask">创建延时任务</div>
 #**creatDelayTask**
     创建延时任务
 
@@ -1346,7 +1346,7 @@ micodev.creatDelayTask(stp, new ControlDeviceCallBack() {
 }, token);
 ```
 
-<div id="getTaskList"></div>
+<div id="getTaskList">获取任务列表</div>
 #**getTaskList**
     获取任务列表
 
@@ -1385,7 +1385,7 @@ micodev.getTaskList("d95366fe-06c0-11e6-a739-00163e0204c0", 1, new ControlDevice
 }, token);
 ```
 
-<div id="deleteTask"></div>
+<div id="deleteTask">移除任务</div>
 #**deleteTask**
     移除某个任务
 
@@ -1432,7 +1432,7 @@ micodev.deleteTask(deviceid, taskid, new ControlDeviceCallBack() {
 }, token);
 ```
 
-<div id="updateScheduleTask"></div>
+<div id="updateScheduleTask">更新定时任务</div>
 #**updateScheduleTask**
     更新某个任务
 
@@ -1514,7 +1514,7 @@ micodev.updateScheduleTask(stp, new ControlDeviceCallBack() {
 }, token);
 ```
 
-<div id="updateDelayTask"></div>
+<div id="updateDelayTask">更新延时任务</div>
 #**updateDelayTask**
     更新某个延时任务
 
