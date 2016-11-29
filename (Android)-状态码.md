@@ -4,6 +4,12 @@
 状态码(code) | 说明(message) |标签(tag)| 描述
 :-----------:  | :-------------: | :-------------:| :-------------:
 0	|success	||	各种成功
+4301	|Parameters can not be empty.||	参数为空
+4302	|Context can not be null.	||	上下文有错
+4303	|RunSecond should greater than 1.	||	easylink发包频率不能低于1ms
+4304	|Role must within (1,2,3).||	用户的权限仅限于1，2，3
+4305	|Qos must within (0,1,2).||Qos需要为0，1，2
+4305	|Json Exception||收到的数据不是json
 **EasyLink**|||
 4000	|success	||	stopeasylink成功
 4001	|invalid param	|1-99	|各种参数错误（tag用来定位具体的参数）
