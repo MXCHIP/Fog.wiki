@@ -2,7 +2,7 @@
 
     2016年06月23日
 
-对应库：easylink2.0.jar
+需要引入的资源：
 
 ```js
 dependencies {
