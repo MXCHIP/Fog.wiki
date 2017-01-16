@@ -6,7 +6,7 @@
 
 ```js
 dependencies {
-    compile 'io.fogcloud.sdk:easylink:0.2.1'
+    compile 'io.fogcloud.sdk:easylink:0.2.3'
 }
 ```
 
