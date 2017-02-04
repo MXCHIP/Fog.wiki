@@ -773,10 +773,12 @@ sdevp     | ShareDeviceParams       | ShareDeviceParams至少包含以下的信�
 #####ShareDeviceParams
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
-bindvercode     | String       | getShareVerCode接口获取的sharcode
+bindvercode     | String       | getShareVerCode接口获取的sharcode, 不可为空
 role         | int       | 1超级用户 3普通用户 2管理员
-bindingtype         | String       | 绑定类型 sa 超级用户 home 家庭用户 guest 访客 other 其他
-iscallback         | boolean       | 是否返回绑定状态，此版本请都设置为false
+bindingtype         | String       | 绑定类型 sa 超级用户 home 家庭用户 guest 访客 other 其他, 不可为空
+iscallback         | boolean       | 是否返回绑定状态，此版本请都设置为false, 不可为空
+deviceid         | String       | 设备的deviceid, 不可为空
+devicepw         | String       | 设备的devicepw，通过我的设备列表或者设备详情获取, 不可为空
 
 #####callback
 managedevcb
@@ -806,6 +808,8 @@ sdevp.bindvercode = "xxx...";
 sdevp.role = 3;
 sdevp.bindingtype = "home";
 sdevp.iscallback = false;
+sdevp.deviceid = "xxx...";
+sdevp.devicepw = "1234";
 String token = "xxx...";
 micodev.addDeviceByVerCode(sdevp, new ManageDeviceCallBack() {
     @Override
