@@ -18,6 +18,7 @@
 4004	|easylink closed	||	EasyLink已经关闭
 4006	|exception	||	异常
 **mDNS**|||
+4100	|[]	|	|成功搜索到了设备信息，以数组形式返回，有可能为空数组，说明此网络里没有搜索到设备
 4101	|invalid param	|1-99	|各种参数错误（tag用来定位具体的参数）
 4102	|invalid context	||	无效的上下文
 4103	|mdns busy	||	mDNS正在工作中
