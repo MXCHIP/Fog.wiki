@@ -22,7 +22,7 @@
 ###**添加授权**
 
 ```js
-    compile 'io.fogcloud.sdk:fog2_sdk:0.1.0'
+    compile 'io.fogcloud.sdk:fog2_sdk:0.1.2'
 ```
 
 --------------------------------------
