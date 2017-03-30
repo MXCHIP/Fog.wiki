@@ -2,7 +2,7 @@
 
 这里有测试Demo，[传送门](https://github.com/MXCHIP/FogLibraryDemo)
 
-##**概述**
+##** 概述**
 
 想通过APP远程控制一个智能设备，您需要FAE的支持，如果WIFI模块（硬件）已经准备就绪，那么您只需要完成以下几步
 
@@ -19,7 +19,7 @@
 
 4、我可以将我名下的设备分享给别人使用，这些在[ManageDevices](#ManageDevices)部分
 
-###**添加授权**
+###** 添加授权**
 
 ```js
     compile 'io.fogcloud.sdk:fog2_sdk:0.1.2'
@@ -27,12 +27,12 @@
 
 --------------------------------------
 <div id="MiCO"></div>
-##**MiCO** 全局设置
+##** MiCO** 全局设置
 
 * [初始化](#init)
 
 <div id="MiCOUser"></div>
-##**MiCOUser** 用户管理
+##** MiCOUser** 用户管理
 
 __基础功能__
 
@@ -43,7 +43,7 @@ __基础功能__
 * [刷新Token](#refreshToken)
 
 <div id="MiCODevice"></div>
-##**MiCODevice** 设备管理
+##** MiCODevice** 设备管理
 
 __设备配网__
 
@@ -104,12 +104,12 @@ __任务管理__
 
     init(String host)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 host     | String       | 服务器的域名(默认为https://v2.fogcloud.io)
 
-######示例代码
+##### #示例代码
 ```java
 MiCO.init("https://v2.fogcloud.io");
 ```
@@ -120,13 +120,13 @@ MiCO.init("https://v2.fogcloud.io");
 
     getVerifyCode(String loginname, String appid, MiCOCallBack micocb)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 loginName     | String       | 登录名，邮箱或者手机号
 appid         | String       | 在Fogcloud平台注册的APP的id
 
-#####callback
+##### callback
 micocb
 - 类型：MiCOCallBack
 - 描述：接口调用成功后的回调函数
@@ -141,7 +141,7 @@ micocb
 }
 ```
 
-######示例代码
+##### #示例代码
 ```java
 MiCOUser micoUser = new MiCOUser();
 String loginname = "13122222222";
@@ -164,14 +164,14 @@ micoUser.getVerifyCode(loginname, appid, new MiCOCallBack() {
 
     checkVerifyCode(String loginname, String vercode, String appid, MiCOCallBack micocb)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 loginName     | String       | 登录名，邮箱或者手机号
 vercode         | String       | 手机收到的验证码
 appid         | String       | 在Fogcloud平台注册的APP的id
 
-#####callback
+##### callback
 micocb
 - 类型：MiCOCallBack
 - 描述：接口调用成功后的回调函数
@@ -182,7 +182,7 @@ micocb
 }
 ```
 
-#####示例代码
+##### 示例代码
 ```java
 MiCOUser micoUser = new MiCOUser();
 String loginname = "13122222222";
@@ -206,13 +206,13 @@ micoUser.checkVerifyCode(loginname, vercode, appid, new MiCOCallBack() {
 
     setPassword(String password, String appid, MiCOCallBack micocb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 password     | String       | 登录名，邮箱或者手机号
 appid         | String       | 在Fogcloud平台注册的APP的id
 
-#####callback
+##### callback
 micocb
 - 类型：MiCOCallBack
 - 描述：接口调用成功后的回调函数
@@ -227,11 +227,11 @@ micocb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后获取的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCOUser micoUser = new MiCOUser();
 String password = "123456";
@@ -255,14 +255,14 @@ micoUser.register(password, appid, new MiCOCallBack() {
 
     login(String phone, String password, String appid, MiCOCallBack micocb)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 loginName     | String       | 登录名，邮箱或者手机号
 password     | String       | 用户密码
 appid         | String       | 在Fogcloud平台注册的APP的id
 
-#####callback
+##### callback
 micocb
 - 类型：MiCOCallBack
 - 描述：接口调用成功后的回调函数
@@ -273,7 +273,7 @@ micocb
 }
 ```
 
-#####示例代码
+##### 示例代码
 ```java
 MiCOUser micoUser = new MiCOUser();
 String userName = "13122222222";
@@ -297,12 +297,12 @@ micoUser.login(userName, password, appid, new MiCOCallBack() {
 
     refreshToken(String token, MiCOCallBack micocb)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 token     | String       | 用户登录后服务器端返回的token值，一般保存在localstorege里，以便下一次获取使用
 
-#####callback
+##### callback
 micocb
 - 类型：MiCOCallBack
 - 描述：接口调用成功后的回调函数
@@ -313,7 +313,7 @@ micocb
 }
 ```
 
-#####示例代码
+##### 示例代码
 ```java
 MiCOUser micoUser = new MiCOUser();
 String userToken = "XXX...";
@@ -330,7 +330,7 @@ micoUser.refreshToken(userToken, new MiCOCallBack() {
 ```
 
 ------------------------------
-##**以下是设备管理部分** 
+##** 以下是设备管理部分** 
 
 <div id="getSSID">获取SSID</div>
 #**getSSID**
@@ -338,12 +338,12 @@ micoUser.refreshToken(userToken, new MiCOCallBack() {
 
     String getSSID()
 
-#####callback
+##### callback
 ssid
 - 类型：String
 - 描述：当前WIFI的名称
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 Log.d(TAG, micodev.getSSID());
@@ -355,7 +355,7 @@ Log.d(TAG, micodev.getSSID());
 
     startEasyLink(String ssid, String password, int runSecond, int sleeptime, EasyLinkCallBack easylinkcb, String extraData)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 ssid     | String       | 准备发送的ssid
@@ -365,12 +365,12 @@ runSecond         | int       | 发送持续的时间，到点了就停止发送
 sleeptime         | int       | 每包数据的间隔时间，建议未20, 单位ms
 extraData         | String       | 需要发送给设备的额外信息
 
-#####callback
+##### callback
 easylinkcb
 - 类型：EasyLinkCallBack
 - 描述：接口调用成功后的回调函数
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 String ssidStr = "mxchip";
@@ -394,12 +394,12 @@ micodev.startEasyLink(ssidStr, passwordStr, runs, new EasyLinkCallBack() {
 
     stopEasyLink(EasyLinkCallBack easylinkcb)
 
-#####callback
+##### callback
 easylinkcb
 - 类型：EasyLinkCallBack
 - 描述：接口调用成功后的回调函数
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 micodev.stopEasyLink(new EasyLinkCallBack() {
@@ -422,12 +422,12 @@ micodev.stopEasyLink(new EasyLinkCallBack() {
 
     startSearchDevices(String serviceName, SearchDeviceCallBack searchdevcb)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 serviceName     | String       | 不可为空, 一般"_easylink._tcp.local."只要你使用的是庆科的模块，这个名字是不会变的
 
-#####callback
+##### callback
 searchdevcb
 - 类型：SearchDeviceCallBack
 - 描述：接口调用成功后的回调函数
@@ -453,7 +453,7 @@ searchdevcb
 ]
 ```
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 String serviceName = "_easylink._tcp.local.";
@@ -481,12 +481,12 @@ micodev.startSearchDevices(serviceName, new SearchDeviceCallBack() {
 
     stopSearchDevices(SearchDeviceCallBack searchdevcb)
 
-#####callback
+##### callback
 searchdevcb
 - 类型：SearchDeviceCallBack
 - 描述：接口调用成功后的回调函数
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 micodev.stopSearchDevices(new SearchDeviceCallBack() {
@@ -507,13 +507,13 @@ micodev.stopSearchDevices(new SearchDeviceCallBack() {
 
     bindDevice(String ip, String port, ManageDeviceCallBack managedevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 ip     | String       | 即将绑定的设备的IP
 port     | String       | 设备服务的端口
 
-#####callback
+##### callback
 managedevcb
 - 类型：ManageDeviceCallBack
 - 描述：接口调用成功后的回调函数
@@ -531,11 +531,11 @@ managedevcb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后获取的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 String ip = "192.168.1.123";
@@ -563,12 +563,12 @@ micodev.bindDevice(ip, port, new ManageDeviceCallBack() {
 
     unBindDevice(String deviceid, final ManageDeviceCallBack managedevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 deviceid     | String       | 设备的deviceid
 
-#####callback
+##### callback
 managedevcb
 - 类型：ManageDeviceCallBack
 - 描述：接口调用成功后的回调函数
@@ -583,11 +583,11 @@ managedevcb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后获取的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 String deviceid = "f71246d8-b9db-11e5-a739-00163e0204c0";
@@ -610,16 +610,16 @@ micodev.unBindDevice(deviceid, new ManageDeviceCallBack() {
 
     getDeviceList(MiCOCallBack micocb, String token)
 
-#####callback
+##### callback
 micocb
 - 类型：MiCOCallBack
 - 描述：接口调用成功后的回调函数
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后获取的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCOUser micoUser = new MiCOUser();
 String token = "xxx...";
@@ -641,12 +641,12 @@ micoUser.getDeviceList(new MiCOCallBack() {
 
     getDeviceInfo(String deviceid, MiCOCallBack micocb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 deviceid     | String       | 设备的deviceid
 
-#####callback
+##### callback
 micocb
 - 类型：MiCOCallBack
 - 描述：接口调用成功后的回调函数
@@ -664,11 +664,11 @@ micocb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后获取的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 String deviceid = "f71246d8-b9db-11e5-a739-00163e0204c0";
@@ -692,22 +692,22 @@ micodev.getDeviceInfo(deviceid, new MiCOCallBack() {
 
     updateDeviceAlias(String deviceid, String alias, ManageDeviceCallBack managedevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 deviceid     | String       | 设备的deviceid
 alias     | String       | 设备名称
 
-#####callback
+##### callback
 managedevcb
 - 类型：ManageDeviceCallBack
 - 描述：接口调用成功后的回调函数
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后获取的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 String deviceid = "f71246d8-b9db-11e5-a739-00163e0204c0";
@@ -731,18 +731,18 @@ micodev.updateDeviceAlias(deviceid, alias, new ManageDeviceCallBack() {
 
     getShareVerCode(String deviceid, ManageDeviceCallBack managedevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 deviceid     | String       | 设备的deviceid
 token         | String       | 用户登录后获取的token
 
-#####callback
+##### callback
 managedevcb
 - 类型：ManageDeviceCallBack
 - 描述：接口调用成功后的回调函数
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 String deviceid = "f71246d8-b9db-11e5-a739-00163e0204c0";
@@ -765,12 +765,12 @@ getShareVerCode(deviceid, new ManageDeviceCallBack() {
 
     addDeviceByVerCode(ShareDeviceParams sdevp, ManageDeviceCallBack managedevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 sdevp     | ShareDeviceParams       | ShareDeviceParams至少包含以下的信息
 
-#####ShareDeviceParams
+##### ShareDeviceParams
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 bindvercode     | String       | getShareVerCode接口获取的sharcode, 不可为空
@@ -780,7 +780,7 @@ iscallback         | boolean       | 是否返回绑定状态，此版本请都�
 deviceid         | String       | 设备的deviceid, 不可为空
 devicepw         | String       | 设备的devicepw，通过我的设备列表或者设备详情获取, 不可为空
 
-#####callback
+##### callback
 managedevcb
 - 类型：ManageDeviceCallBack
 - 描述：接口调用成功后的回调函数
@@ -796,11 +796,11 @@ managedevcb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后获取的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 ShareDeviceParams sdevp = new ShareDeviceParams();
@@ -829,7 +829,7 @@ micodev.addDeviceByVerCode(sdevp, new ManageDeviceCallBack() {
 
     addSubDevice(String deviceid, String productid, int timeout, String extend, MiCOCallBack micocb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 deviceid     | string       | 父设备ID(网关设备)
@@ -837,7 +837,7 @@ productid     | string       | 子设备产品ID，可为空
 timeout     | int       | 父设备等待的超时间
 extend     | json string       | 扩展字段(可为空)
 
-#####callback
+##### callback
 micocb
 - 类型：MiCOCallBack
 - 描述：接口调用成功后的回调函数
@@ -852,11 +852,11 @@ micocb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后获取的token
 
-#####示例代码
+##### 示例代码
 ```java
 micodev.addSubDevice(deviceid, "", 10, "", new MiCOCallBack() {
     @Override
@@ -876,7 +876,7 @@ micodev.addSubDevice(deviceid, "", 10, "", new MiCOCallBack() {
 
     sendCommandSub(CommandPara cmdpara, final ControlDeviceCallBack ctrldevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 subdeviceid     | string       | 子设备ID
@@ -885,7 +885,7 @@ command     | json string       | 下发的指令
 format     | string       | payload格式，目前固定值为“json”,可为空
 flag     | int       | 功能启用标识，可为空。(flag采用各bit位是否为1标识是否启用对应的功能，对应关系如下： 0位→是否发送mqtt消息到设备topic(c2d/deviceid/commands) 1位→是否将payload数据存入数据库 默认情况下会发送mqtt消息和存储payload到数据库),如果既要保存进数据库又要发送给设备，那么flag为3
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
@@ -900,11 +900,11 @@ ctrldevcb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后获取的token
 
-#####示例代码
+##### 示例代码
 ```java
 CommandPara cmdPara = new CommandPara();
 cmdPara.deviceid = deviceid;
@@ -929,12 +929,12 @@ micodev.sendCommandSub(cmdPara, new ControlDeviceCallBack() {
 
     getMemberList(String deviceid, MiCOCallBack micocb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 deviceid     | String       | 设备的deviceid
 
-#####callback
+##### callback
 micocb
 - 类型：MiCOCallBack
 - 描述：接口调用成功后的回调函数
@@ -959,11 +959,11 @@ micocb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后获取的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodevice = new MiCODevice(MyListViewActivity.this);
 String deviceid = "xxx-b9db-11e5-a739-00163e0204c0";
@@ -987,13 +987,13 @@ micodevice.getMemberList(deviceid, new MiCOCallBack() {
 
     removeBindRole(String deviceid, String enduserid, MiCOCallBack micocb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 deviceid     | String       | 设备的deviceid
 enduserid     | String       | 用户的id
 
-#####callback
+##### callback
 micocb
 - 类型：MiCOCallBack
 - 描述：接口调用成功后的回调函数
@@ -1009,11 +1009,11 @@ micocb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后获取的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodevice = new MiCODevice(MyListViewActivity.this);
 String mdeviceid = "xxx-b9db-11e5-a739-00163e0204c0";
@@ -1037,12 +1037,12 @@ micodevice.removeBindRole(mdeviceid, menduserid, new MiCOCallBack() {
 
     startListenDevice(ListenDevParFog listendevparams, ControlDeviceCallBack ctrldevcb)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 listendevparams     | ListenDevParFog       | ListenDevParFog至少包含以下的信息
 
-#####ShareDeviceParams
+##### ShareDeviceParams
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 deviceid     | String       | 设备的deviceid
@@ -1053,12 +1053,12 @@ passWord     | String       | devicepw, 与用户密码相同，或者与注册�
 clientID     | String       | enduserid，即用户登录后获取的enduserid
 isencrypt     | boolean       | 是否使用SSL加密
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 ListenDevParFog listendevparams = new ListenDevParFog();
@@ -1088,10 +1088,10 @@ micodev.startListenDevice(listendevparams, new ControlDeviceCallBack() {
 
 <div id="sendCommand">发送指令</div>
 #**sendCommand**
-	发送指令给设备端
+    发送指令给设备端
     sendCommand(String deviceid, String devicepw, String command, String commandType,  ControlDeviceCallBack ctrldevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 subdeviceid     | string       | 子设备ID
@@ -1100,16 +1100,16 @@ command     | json string       | 下发的指令
 format     | string       | payload格式，目前固定值为“json”,可为空
 flag     | int       | 功能启用标识，可为空。(flag采用各bit位是否为1标识是否启用对应的功能，对应关系如下： 0位→是否发送mqtt消息到设备topic(c2d/deviceid/commands) 1位→是否将payload数据存入数据库 默认情况下会发送mqtt消息和存储payload到数据库),如果既要保存进数据库又要发送给设备，那么flag为3
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户的token
 
-#####示例代码
+##### 示例代码
 ```java
 CommandPara cmdPara = new CommandPara();
 cmdPara.deviceid = deviceid;
@@ -1129,22 +1129,22 @@ micodev.sendCommandSub(cmdPara, new ControlDeviceCallBack() {
 
 <div id="addDeviceListener">增加订阅通道</div>
 #**addDeviceListener**
-	增加订阅的频道
+    增加订阅的频道
 
     addDeviceListener(String topic, int qos, ControlDeviceCallBack ctrldevcb)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 topic     | String       | 需要定义的topic
 qos     | int       | 0
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
 
-#####示例代码
+##### 示例代码
 ```java
 String topic = "xxx...";
 int qos = 0;
@@ -1166,17 +1166,17 @@ micodev.addDeviceListener(topic, qos, new ControlDeviceCallBack() {
 
     removeDeviceListener(String topic, ControlDeviceCallBack ctrldevcb)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 topic     | String       | 需要定义的topic
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
 
-#####示例代码
+##### 示例代码
 ```java
 String topic = "xxx...";
 micodev.removeDeviceListener(topic, qos, new ControlDeviceCallBack() {
@@ -1193,16 +1193,16 @@ micodev.removeDeviceListener(topic, qos, new ControlDeviceCallBack() {
 
 <div id="stopListenDevice">停止监听设备</div>
 #**stopListenDevice**
-	停止监听设备
+    停止监听设备
 
     stopListenDevice(ControlDeviceCallBack ctrldevcb)
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 micodev.stopListenDevice(new ControlDeviceCallBack() {
@@ -1223,12 +1223,12 @@ micodev.stopListenDevice(new ControlDeviceCallBack() {
 
     createScheduleTask(ScheduleTaskParam stp, ControlDeviceCallBack ctrldevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 stp     | ScheduleTaskParam       | ScheduleTaskParam至少包含以下的信息
 
-#####ScheduleTaskParam
+##### ScheduleTaskParam
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 device_id     | String       | 设备的device id
@@ -1254,7 +1254,7 @@ minute         | String       | 分
 （例如“0,1,2”表示周日 周一 周二）
 ```
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
@@ -1262,11 +1262,11 @@ ctrldevcb
 {"data":"ec49e83a-1103-11e6-a739-00163e0204c0"}
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后服务器端返回的token值，一般保存在localstorege里，以便下一次获取使用
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 ScheduleTaskParam stp = new ScheduleTaskParam();
@@ -1303,12 +1303,12 @@ micodev.createScheduleTask(stp, new ControlDeviceCallBack() {
 
     creatDelayTask(ScheduleTaskParam stp, ControlDeviceCallBack ctrldevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 stp     | ScheduleTaskParam       | ScheduleTaskParam至少包含以下的信息
 
-#####ScheduleTaskParam
+##### ScheduleTaskParam
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 device_id     | String       | 设备的device id
@@ -1316,7 +1316,7 @@ commands         | String       | 控制指令
 enable         | boolean       | 当前task，True 启用 False 暂停
 second         | String       | 秒
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
@@ -1324,11 +1324,11 @@ ctrldevcb
 {"data":"ec49e83a-1103-11e6-a739-00163e0204c0"}
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后服务器端返回的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 ScheduleTaskParam stp = new ScheduleTaskParam();
@@ -1356,12 +1356,12 @@ micodev.creatDelayTask(stp, new ControlDeviceCallBack() {
 
     getTaskList(String deviceid, int taskType, ControlDeviceCallBack ctrldevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 device_id     | String       | 设备的device id
 taskType         | int       | 任务类型 0 定时任务， 1 延时任务
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
@@ -1369,11 +1369,11 @@ ctrldevcb
 {"data":"ec49e83a-1103-11e6-a739-00163e0204c0"}
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后服务器端返回的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 
@@ -1395,12 +1395,12 @@ micodev.getTaskList("d95366fe-06c0-11e6-a739-00163e0204c0", 1, new ControlDevice
 
     deleteTask(String deviceid, String taskid, ControlDeviceCallBack ctrldevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 device_id     | String       | 设备的device id
 taskid         | String       | 任务的名字
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
@@ -1414,11 +1414,11 @@ ctrldevcb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后服务器端返回的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 
@@ -1442,12 +1442,12 @@ micodev.deleteTask(deviceid, taskid, new ControlDeviceCallBack() {
 
     updateScheduleTask(ScheduleTaskParam stp, ControlDeviceCallBack ctrldevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 stp     | ScheduleTaskParam       | ScheduleTaskParam至少包含以下的信息
 
-#####ScheduleTaskParam
+##### ScheduleTaskParam
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 device_id     | String       | 设备的device id
@@ -1474,7 +1474,7 @@ minute         | String       | 分
 （例如“0,1,2”表示周一 周二 周三）
 ```
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
@@ -1488,11 +1488,11 @@ ctrldevcb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后服务器端返回的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 
@@ -1524,12 +1524,12 @@ micodev.updateScheduleTask(stp, new ControlDeviceCallBack() {
 
     updateDelayTask(ScheduleTaskParam stp, ControlDeviceCallBack ctrldevcb, String token)
 
-#####params
+##### params
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 stp     | ScheduleTaskParam       | ScheduleTaskParam至少包含以下的信息
 
-#####ScheduleTaskParam
+##### ScheduleTaskParam
 参数名 | 类型 | 描述
 :-----------  | :-------------:| -----------:
 device_id     | String       | 设备的device id
@@ -1538,7 +1538,7 @@ commands         | String       | 控制指令
 enable         | boolean       | 当前task，True 启用 False 暂停
 second         | String       | 秒
 
-#####callback
+##### callback
 ctrldevcb
 - 类型：ControlDeviceCallBack
 - 描述：接口调用成功后的回调函数
@@ -1552,11 +1552,11 @@ ctrldevcb
 }
 ```
 
-#####token
+##### token
 - 类型：String, 不可为空
 - 描述：用户登录后服务器端返回的token
 
-#####示例代码
+##### 示例代码
 ```java
 MiCODevice micodev = new MiCODevice(MainActivity.this);
 ScheduleTaskParam stp = new ScheduleTaskParam();
