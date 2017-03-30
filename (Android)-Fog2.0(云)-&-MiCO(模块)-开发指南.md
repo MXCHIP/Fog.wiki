@@ -2,7 +2,7 @@
 
 这里有测试Demo，[传送门](https://github.com/MXCHIP/FogLibraryDemo)
 
-##** 概述**
+## **概述**
 
 想通过APP远程控制一个智能设备，您需要FAE的支持，如果WIFI模块（硬件）已经准备就绪，那么您只需要完成以下几步
 
@@ -19,7 +19,7 @@
 
 4、我可以将我名下的设备分享给别人使用，这些在[ManageDevices](#ManageDevices)部分
 
-###** 添加授权**
+## **添加授权**
 
 ```js
     compile 'io.fogcloud.sdk:fog2_sdk:0.1.2'
@@ -27,12 +27,12 @@
 
 --------------------------------------
 <div id="MiCO"></div>
-##** MiCO** 全局设置
+## **MiCO** 全局设置
 
 * [初始化](#init)
 
 <div id="MiCOUser"></div>
-##** MiCOUser** 用户管理
+## **MiCOUser** 用户管理
 
 __基础功能__
 
@@ -43,7 +43,7 @@ __基础功能__
 * [刷新Token](#refreshToken)
 
 <div id="MiCODevice"></div>
-##** MiCODevice** 设备管理
+## **MiCODevice** 设备管理
 
 __设备配网__
 
@@ -330,7 +330,7 @@ micoUser.refreshToken(userToken, new MiCOCallBack() {
 ```
 
 ------------------------------
-##** 以下是设备管理部分** 
+## **以下是设备管理部分** 
 
 <div id="getSSID">获取SSID</div>
 #**getSSID**
